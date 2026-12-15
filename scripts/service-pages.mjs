@@ -1,14 +1,19 @@
 // Generates one static, crawlable HTML page per service into dist/services/<id>/
 // and rewrites dist/sitemap.xml to list them. Runs after `vite build`.
 import { createServer } from 'vite';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 
 const SITE = 'https://neel-deploy.vercel.app';
 const BASE = (process.env.VITE_BASE ?? '/').replace(/\/?$/, '/');
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
-const { SERVICES_DATA, PROCEDURES_DATA, COMPANY_INFO: C } = await vite.ssrLoadModule('/src/data/medicareData.ts');
+const { SERVICES_DATA, PROCEDURES_DATA, FAQS_DATA, COMPANY_INFO: C } = await vite.ssrLoadModule('/src/data/medicareData.ts');
 await vite.close();
+
+// Home page: FAQ structured data built from the same FAQs the page shows.
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS_DATA.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) };
+const home = readFileSync('dist/index.html', 'utf8');
+writeFileSync('dist/index.html', home.replace('</head>', `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n</head>`));
 
 const physio = PROCEDURES_DATA.find((p) => p.id === 'physiotherapy');
 const services = [

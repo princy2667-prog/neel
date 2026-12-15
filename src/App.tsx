@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 
@@ -17,7 +17,7 @@ import Contact from './components/Contact';
 import FAQ from './components/FAQ';
 import FloatingActions from './components/FloatingActions';
 import Footer from './components/Footer';
-import BookingModal from './components/BookingModal';
+const BookingModal = lazy(() => import('./components/BookingModal'));
 import ServiceMarquee from './components/ServiceMarquee';
 import SuratCoverage from './components/SuratCoverage';
 
@@ -96,13 +96,18 @@ export default function App() {
       <FloatingActions />
 
       {/* Interactive Booking Modal */}
-      <BookingModal
-        isOpen={bookingModalOpen}
-        onClose={() => setBookingModalOpen(false)}
-        initialServiceId={selectedServiceId}
-        initialProcedureTitle={selectedProcedureTitle}
-        initialEquipmentTitle={selectedEquipmentTitle}
-      />
+      {/* Loaded on first open so it doesn't slow the initial page load */}
+      {bookingModalOpen && (
+        <Suspense fallback={null}>
+          <BookingModal
+            isOpen={bookingModalOpen}
+            onClose={() => setBookingModalOpen(false)}
+            initialServiceId={selectedServiceId}
+            initialProcedureTitle={selectedProcedureTitle}
+            initialEquipmentTitle={selectedEquipmentTitle}
+          />
+        </Suspense>
+      )}
       </div>
       </MotionConfig>
     </ThemeProvider>

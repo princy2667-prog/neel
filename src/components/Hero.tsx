@@ -18,6 +18,12 @@ const item = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } },
 };
 
+// Headline stays visible from first paint (it's the largest element Google measures for speed).
+const rise = {
+  hidden: { y: 20 },
+  visible: { y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } },
+};
+
 const benefits = ['Male & Female Nurses', '24/7 Care Takers', 'ICU Care at Home', 'Doctor Home Visits'];
 
 export default function Hero({ onOpenBooking }: HeroProps) {
@@ -47,7 +53,7 @@ export default function Hero({ onOpenBooking }: HeroProps) {
             </motion.div>
 
             <motion.h1
-              variants={item}
+              variants={rise}
               className="text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] xl:text-[5rem] font-semibold mb-7 text-balance"
             >
               Best Home Nursing &amp; <span className="font-serif italic font-normal">Healthcare</span> Service in Surat

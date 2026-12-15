@@ -12,7 +12,6 @@
         }
       } catch (e) {}
     </script>
-
     <!-- ═══════════════════════════════════════════
          PRIMARY SEO META TAGS (Surat-first)
     ═══════════════════════════════════════════ -->
@@ -60,8 +59,8 @@
 
     <!-- ═══════════════════════════════════════════
          JSON-LD STRUCTURED DATA (Schema.org)
-         FAQPage schema is injected by the FAQ component
-         so it always matches the visible questions.
+         FAQPage schema is added at build time by scripts/service-pages.mjs
+         from FAQS_DATA, so it always matches the visible questions.
     ═══════════════════════════════════════════ -->
     <script type="application/ld+json">
     {
@@ -142,6 +141,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&amp;fit=crop&amp;w=800&amp;q=80" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"

@@ -18,22 +18,7 @@ export default function FAQ({ onOpenBooking }: FAQProps) {
   return (
     <section id="faq" className="py-20 lg:py-28 bg-paper relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* FAQPage structured data — generated from the same list shown below */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: FAQS_DATA.map((faq) => ({
-                '@type': 'Question',
-                name: faq.question,
-                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-              })),
-            }),
-          }}
-        />
-
+        {/* FAQPage structured data is written into the built HTML by scripts/service-pages.mjs */}
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Sticky left column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
