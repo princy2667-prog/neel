@@ -57,8 +57,8 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <h4 className={headingClass}>Services</h4>
             <ul className="space-y-3">
-              {SERVICES_DATA.slice(0, 6).map((service) => (
-                <li key={service.id}><a href="#services" className={linkClass}>{service.title}</a></li>
+              {SERVICES_DATA.map((service) => (
+                <li key={service.id}><a href={`${import.meta.env.BASE_URL}services/${service.id}/`} className={linkClass}>{service.title}</a></li>
               ))}
             </ul>
           </div>
