@@ -22,6 +22,20 @@ const services = [
     features: ['Stroke and paralysis rehabilitation', 'Post-surgery mobility exercises', 'Joint and back pain therapy', 'Home visits by certified physiotherapists'] },
 ].filter(Boolean);
 
+// Keyword map: the main search phrase each page targets (used in title + H1),
+// and the related phrases people search for, worked into the page as plain text.
+const KW = {
+  'home-nursing': ['Home Nursing Service in Surat', ['nurse at home in Surat', '24 hour nurse for patient at home', 'male nurse and female nurse at home', 'IV drip and injection at home', 'nursing care after surgery at home']],
+  'elderly-care': ['Elderly Care at Home in Surat', ['old age care at home in Surat', 'caretaker for elderly parents', 'senior citizen home care', 'bedridden patient care at home', '24 hour attendant for old age']],
+  'icu-care': ['ICU Setup at Home in Surat', ['ICU care at home in Surat', 'home ICU with ventilator', 'critical patient care at home', 'tracheostomy care at home', 'ICU trained nurse at home']],
+  'baby-care': ['Baby Care & Mother Care at Home in Surat', ['newborn baby care at home', 'japa maid in Surat', 'post-delivery mother care', 'baby nurse at home', 'nanny for newborn in Surat']],
+  'dementia-care': ['Dementia Care at Home in Surat', ["Alzheimer's care at home", 'memory care for elderly', 'caretaker for dementia patient', 'Parkinson patient care at home', 'supervised care for confused elderly']],
+  'post-hospital-care': ['Post-Hospital & Post-Operative Care in Surat', ['post-operative care at home in Surat', 'care after hospital discharge', 'surgery recovery nurse at home', 'wound dressing at home', 'fracture patient care at home']],
+  'disability-care': ['Disability & Paralysis Patient Care in Surat', ['paralysis patient care at home', 'stroke patient care at home', 'caretaker for disabled person', 'bedridden patient caretaker', 'spinal injury care at home']],
+  'cancer-care': ['Cancer & Palliative Care at Home in Surat', ['palliative care at home in Surat', 'end of life care at home', 'cancer patient nursing at home', 'pain management at home', 'hospice care in Surat']],
+  'physiotherapy': ['Physiotherapy at Home in Surat', ['physiotherapist home visit in Surat', 'stroke rehabilitation at home', 'knee replacement physiotherapy at home', 'back pain physiotherapy at home', 'paralysis physiotherapy at home']],
+};
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const url = (id) => `${SITE}/services/${id}/`;
 const phone = `+91${C.phone}`;
@@ -29,8 +43,9 @@ const wa = `https://wa.me/${C.whatsapp}`;
 
 function page(s) {
   const t = s.title.replace(/ in Surat$/i, '');
-  const title = `${t} in Surat | 24/7 at Home – HealthMitra Medicare`;
-  const desc = `${s.shortDesc} Book ${t.toLowerCase()} at home in Surat and Ahmedabad. Call ${phone} or WhatsApp HealthMitra Medicare.`.slice(0, 300);
+  const [h1, related] = KW[s.id] ?? [`${t} in Surat`, []];
+  const title = `${h1} | 24/7 – HealthMitra Medicare`;
+  const desc = `${h1}: ${s.shortDesc} ${related[0] ? `Also ${related.slice(0, 2).join(' and ')}. ` : ''}Call ${phone} or WhatsApp.`.slice(0, 300);
   const faqs = [
     [`Do you provide ${t.toLowerCase()} in all areas of Surat?`, `Yes. HealthMitra Medicare provides ${t.toLowerCase()} at home across Surat, including Adajan, Vesu, Piplod, Varachha, Katargam, Rander, Pal and Athwa, and also in Ahmedabad.`],
     [`How quickly can ${t.toLowerCase()} start?`, `Call or WhatsApp us on ${phone}. We discuss the patient's needs and arrange care as soon as a suitable caregiver is available, often the same day.`],
@@ -40,7 +55,7 @@ function page(s) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Service', name: `${t} in Surat`, serviceType: t, description: s.fullDesc, url: url(s.id),
+      { '@type': 'Service', name: h1, serviceType: t, description: s.fullDesc, url: url(s.id),
         areaServed: C.cities.map((c) => ({ '@type': 'City', name: c })),
         provider: { '@type': 'MedicalBusiness', name: 'HealthMitra Medicare', telephone: phone, url: `${SITE}/` } },
       { '@type': 'BreadcrumbList', itemListElement: [
@@ -84,13 +99,13 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0;font-size
 <header><div class="w"><a class="logo" href="${BASE}">HealthMitra Medicare</a><nav><a href="${BASE}#services">Services</a><a href="${BASE}#contact">Contact</a></nav></div></header>
 <main class="w">
 <p class="crumb"><a href="${BASE}">Home</a> › ${esc(t)}</p>
-<h1>${esc(t)} in Surat</h1>
+<h1>${esc(h1)}</h1>
 <p class="lead">${esc(s.shortDesc)}</p>
 <div class="cta"><a class="btn p" href="tel:${phone}">Call ${esc(phone)}</a><a class="btn" href="${wa}?text=${encodeURIComponent(`Hi, I need ${t} in Surat`)}">WhatsApp us</a></div>
 <h2>About our ${esc(t.toLowerCase())} service</h2>
 <p>${esc(s.fullDesc)}</p>
 <p>HealthMitra Medicare arranges ${esc(t.toLowerCase())} at home for families across Surat — Adajan, Vesu, Piplod, Varachha, Katargam, Rander, Pal and Athwa — and in Ahmedabad, so patients can recover in comfort without long hospital stays.</p>
-<h2>What's included</h2>
+${related.length ? `<h2>Families in Surat call us for</h2>\n<ul class="f">${related.map((r) => `<li>${esc(r[0].toUpperCase() + r.slice(1))}</li>`).join("")}</ul>\n` : ""}<h2>What's included</h2>
 <ul class="f">${s.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
 <h2>Frequently asked questions</h2>
 ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
